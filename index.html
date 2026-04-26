@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calcar Pro</title>
+  <link rel="stylesheet" href="estilos.css">
+</head>
+
+<body>
+
+<!-- PANEL -->
+<div class="controls">
+
+  <div class="controls-top">
+    <button id="lockBtn">🔒</button>
+    <input type="file" id="upload" accept="image/*">
+  </div>
+
+  <div class="controls-sliders">
+    <label>Z
+      <input type="range" id="zoom" min="0.1" max="5" step="0.01" value="1">
+    </label>
+
+    <label>X
+      <input type="range" id="scaleX" min="0.1" max="5" step="0.01" value="1">
+    </label>
+
+    <label>Y
+      <input type="range" id="scaleY" min="0.1" max="5" step="0.01" value="1">
+    </label>
+  </div>
+
+</div>
+
+<!-- BOTÓN FLOTANTE -->
+<button id="unlockFloating" class="floating-lock">🔓</button>
+
+<!-- VISOR -->
+<div class="viewer">
+  <div class="image-wrapper" id="wrapper">
+    <img id="image">
+  </div>
+</div>
+
+<script>
+  const upload = document.getElementById("upload");
+  const img = document.getElementById("image");
+  const wrapper = document.getElementById("wrapper");
+
+  const zoom = document.getElementById("zoom");
+  const scaleX = document.getElementById("scaleX");
+  const scaleY = document.getElementById("scaleY");
+
+  const lockBtn = document.getElementById("lockBtn");
+  const unlockFloating = document.getElementById("unlockFloating");
+
+  upload.addEventListener("change", e => {
+    const file = e.target.files[0];
+    if (file) {
+      img.src = URL.createObjectURL(file);
+    }
+  });
+
+  function updateTransform() {
+    wrapper.style.transform =
+      `scale(${zoom.value}) scaleX(${scaleX.value}) scaleY(${scaleY.value})`;
+  }
+
+  zoom.addEventListener("input", updateTransform);
+  scaleX.addEventListener("input", updateTransform);
+  scaleY.addEventListener("input", updateTransform);
+
+  lockBtn.addEventListener("click", () => {
+    document.body.classList.add("locked");
+  });
+
+  unlockFloating.addEventListener("click", () => {
+    document.body.classList.remove("locked");
+  });
+</script>
+
+</body>
+</html>
